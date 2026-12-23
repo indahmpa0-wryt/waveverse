@@ -202,6 +202,40 @@
     animation: wave-slide 16s linear infinite reverse;
   }
 
+  .hero-wave-spot {
+    display: none;
+  }
+
+  @media (min-width: 768px) and (max-width: 1189.98px) {
+    .hero-wave-spot {
+      display: block;
+    }
+  }
+
+  .hero-dolphin-leap {
+    animation: dolphin-leap 4.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .hero-dolphin-fin {
+    animation: dolphin-fin 3.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 70% 10%;
+  }
+  .hero-dolphin-ripple {
+    animation: dolphin-ripple 4.4s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .hero-dolphin-ripple-delayed {
+    animation-delay: 1.9s;
+  }
+  .hero-dolphin-droplets {
+    animation: dolphin-droplets 4.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
   .mascot-bob {
     animation: mascot-bob 7s ease-in-out infinite;
   }
@@ -284,6 +318,52 @@
   }
   to {
     transform: translateX(-240px);
+  }
+}
+
+@keyframes dolphin-leap {
+  0%,
+  100% {
+    transform: translateY(3px) rotate(-2.6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2.6deg);
+  }
+}
+
+@keyframes dolphin-fin {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes dolphin-ripple {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.72);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes dolphin-droplets {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
   }
 }
 
@@ -686,6 +766,10 @@ input[type="range"].sim-range::-moz-range-thumb {
   .animate-marquee,
   .animate-wave-slide,
   .animate-wave-slide-slow,
+  .hero-dolphin-leap,
+  .hero-dolphin-fin,
+  .hero-dolphin-ripple,
+  .hero-dolphin-droplets,
   .mascot-bob,
   .mascot-eyes,
   .mascot-wave,

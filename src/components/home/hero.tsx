@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, GraduationCap, Sparkles, Waves } from "lucide-react";
 import { profile } from "@/lib/profile";
 import { HeroWaveCanvas } from "./hero-wave-canvas";
+import { HeroWaveDolphin } from "./hero-wave-dolphin";
 import { PhysicsMascot } from "./physics-mascot";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -129,13 +130,19 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h1 className="mt-7 font-display text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground sm:text-[3.55rem] lg:text-[3.75rem]">
-              Menjelajah fisika,
-              <br />
-              <span className="text-gradient">satu gelombang</span>
-              <br />
-              demi satu gelombang.
-            </h1>
+            <div className="relative">
+              <h1 className="mt-7 font-display text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground sm:text-[3.55rem] lg:text-[3.75rem]">
+                Menjelajah fisika,
+                <br />
+                <span className="text-gradient">satu gelombang</span>
+                <br />
+                demi satu gelombang.
+              </h1>
+              <HeroWaveDolphin
+                id="hero-side"
+                className="hero-wave-spot pointer-events-none absolute right-0 top-0 w-[140px] select-none min-[800px]:w-[168px] lg:top-[7.5rem] lg:w-[180px]"
+              />
+            </div>
           </Reveal>
 
           <Reveal delay={0.16}>

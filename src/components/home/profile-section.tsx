@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { profile } from "@/lib/profile";
 import { Reveal } from "@/components/ui/reveal";
+import { ProfileWaveBackground } from "./profile-wave-background";
 
 const interestIcons = {
   sparkles: Sparkles,
@@ -21,7 +22,14 @@ const interestIcons = {
 
 function ProfileCard() {
   return (
-    <div className="relative overflow-hidden rounded-[1.8rem] border border-line bg-surface p-4 shadow-[0_30px_80px_-50px_rgba(2,8,23,0.55)] sm:p-5">
+    <div
+      className="profile-card-glow relative overflow-hidden rounded-[1.8rem] bg-surface p-4 sm:p-5"
+      style={{
+        border: "1.5px solid #062d3a",
+        boxShadow:
+          "0 0 0 1px rgba(14,116,144,0.35), 0 0 18px rgba(34,211,238,0.4), 0 0 46px -10px rgba(14,116,144,0.55), inset 0 0 0 1px rgba(255,255,255,0.08), 0 30px 80px -50px rgba(2,8,23,0.55)",
+      }}
+    >
       <div className="absolute -right-20 -top-20 size-56 rounded-full bg-mint/10 blur-3xl" />
 
       <div className="relative flex items-center justify-between px-1.5 pb-4">
@@ -33,19 +41,14 @@ function ProfileCard() {
         </span>
       </div>
 
-      <div className="relative h-[252px] overflow-hidden rounded-[1.3rem] bg-[#04140f]">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,#06342a_0%,#062a33_46%,#071021_100%)]" />
-        <div className="absolute -left-12 -top-16 size-56 rounded-full bg-mint/25 blur-3xl" />
-        <div className="absolute -bottom-20 -right-10 size-56 rounded-full bg-brand/20 blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(255,255,255,0.1),transparent_55%)]" />
-        <div className="dot-paper absolute inset-0 opacity-[0.1]" />
-
-        <div className="absolute left-1/2 top-1/2 size-[192px] -translate-x-1/2 -translate-y-[56%] rounded-full border border-white/10" />
-        <div className="rainbow-ring [--ring-thickness:1.5px] absolute left-1/2 top-1/2 size-[168px] -translate-x-1/2 -translate-y-[56%] animate-orbit rounded-full opacity-80" />
+      <div className="relative h-[252px] overflow-hidden rounded-[1.3rem] border border-white/70 bg-[linear-gradient(135deg,#f8fdff_0%,#e2f6ff_38%,#d4f4f1_72%,#ecfaff_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_18px_40px_-28px_rgba(8,145,178,0.4)]">
+        <ProfileWaveBackground />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.22),transparent_56%)]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 size-[188px] -translate-x-1/2 -translate-y-[56%] rounded-full border border-white/70 bg-white/15 shadow-[0_18px_40px_-24px_rgba(8,145,178,0.4)] backdrop-blur-[2px]" />
 
         <div className="absolute inset-0 grid place-items-center">
           <div className="relative">
-            <div className="relative size-[136px] overflow-hidden rounded-full border-2 border-white/30 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)]">
+            <div className="relative size-[136px] overflow-hidden rounded-full border-[3px] border-white/85 shadow-[0_22px_44px_-20px_rgba(8,89,120,0.55)]">
               <Image
                 src="/images/indah-wuryanti.jpeg"
                 alt="Foto Indah Wuryanti"
@@ -54,36 +57,14 @@ function ProfileCard() {
                 className="object-cover object-[50%_18%]"
               />
             </div>
-            <span className="absolute -right-1 -top-1 grid size-9 place-items-center rounded-full border border-white/20 bg-[#06211d] text-mint shadow-lg">
+            <span className="absolute -right-1 -top-1 grid size-9 place-items-center rounded-full border border-white/80 bg-white/90 text-[#0b5f75] shadow-[0_10px_24px_-12px_rgba(8,89,120,0.55)] backdrop-blur">
               <GraduationCap className="size-4" />
             </span>
           </div>
         </div>
 
-        <svg
-          viewBox="0 0 400 100"
-          className="absolute inset-x-0 bottom-0 h-20 w-full opacity-70"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0 54 C 25 18, 50 18, 75 54 S 125 90 150 54 S 200 18 225 54 S 275 90 300 54 S 350 18 375 54 S 400 70 420 50"
-            fill="none"
-            stroke="#6ee7b7"
-            strokeWidth="1.2"
-            opacity="0.55"
-          />
-          <path
-            d="M0 70 C 25 34, 50 34, 75 70 S 125 106 150 70 S 200 34 225 70 S 275 106 300 70 S 350 34 375 70 S 400 86 420 66"
-            fill="none"
-            stroke="#22d3ee"
-            strokeWidth="1"
-            opacity="0.35"
-          />
-        </svg>
-
-        <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-mint/25 bg-black/30 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-mint/90 backdrop-blur">
-          <span className="size-1.5 rounded-full bg-mint" />
+        <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/75 bg-white/75 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#0b5f75] shadow-[0_8px_22px_-14px_rgba(8,89,120,0.45)] backdrop-blur-md">
+          <span className="size-1.5 rounded-full bg-[#14b8a6]" />
           Pendidikan Fisika
         </div>
       </div>
