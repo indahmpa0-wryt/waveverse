@@ -206,14 +206,47 @@
     display: none;
   }
 
-  @media (min-width: 768px) and (max-width: 1189.98px) {
+  /* Keep the sea animal in the free space right of the heading on tablets and
+     every desktop width. Offsets follow the hero grid so it never covers text. */
+  @media (min-width: 768px) {
     .hero-wave-spot {
+      position: absolute;
+      top: 0;
+      right: 0;
       display: block;
+      width: 140px;
+    }
+  }
+
+  @media (min-width: 800px) {
+    .hero-wave-spot {
+      width: 168px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1191.98px) {
+    .hero-wave-spot {
+      top: 7.5rem;
+      width: 180px;
+    }
+  }
+
+  @media (min-width: 1192px) and (max-width: 1279.98px) {
+    .hero-wave-spot {
+      right: -54px;
+      width: 136px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-wave-spot {
+      right: -84px;
+      width: 136px;
     }
   }
 
   .hero-dolphin-leap {
-    animation: dolphin-leap 4.2s ease-in-out infinite;
+    animation: dolphin-leap 4.6s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -228,12 +261,29 @@
     transform-origin: center;
   }
   .hero-dolphin-ripple-delayed {
-    animation-delay: 1.9s;
+    animation-delay: -2.2s;
   }
   .hero-dolphin-droplets {
-    animation: dolphin-droplets 4.2s ease-in-out infinite;
+    animation: dolphin-droplets 4.6s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: center;
+  }
+  .hero-dolphin-bubble {
+    animation: dolphin-bubble 3.8s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .hero-dolphin-bubble:nth-child(2) {
+    animation-delay: -1.3s;
+    animation-duration: 4.4s;
+  }
+  .hero-dolphin-bubble:nth-child(3) {
+    animation-delay: -2.5s;
+    animation-duration: 3.4s;
+  }
+  .hero-dolphin-bubble:nth-child(4) {
+    animation-delay: -0.7s;
+    animation-duration: 4s;
   }
 
   .mascot-bob {
@@ -324,10 +374,10 @@
 @keyframes dolphin-leap {
   0%,
   100% {
-    transform: translateY(3px) rotate(-2.6deg);
+    transform: translateY(3px) rotate(2deg);
   }
   50% {
-    transform: translateY(-8px) rotate(2.6deg);
+    transform: translateY(-8px) rotate(-2deg);
   }
 }
 
@@ -364,6 +414,23 @@
   50% {
     opacity: 1;
     transform: translateY(-4px);
+  }
+}
+
+@keyframes dolphin-bubble {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.55);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5px, -24px) scale(1.08);
   }
 }
 
@@ -770,6 +837,7 @@ input[type="range"].sim-range::-moz-range-thumb {
   .hero-dolphin-fin,
   .hero-dolphin-ripple,
   .hero-dolphin-droplets,
+  .hero-dolphin-bubble,
   .mascot-bob,
   .mascot-eyes,
   .mascot-wave,

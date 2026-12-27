@@ -140,7 +140,7 @@ export function Hero() {
               </h1>
               <HeroWaveDolphin
                 id="hero-side"
-                className="hero-wave-spot pointer-events-none absolute right-0 top-0 w-[140px] select-none min-[800px]:w-[168px] lg:top-[7.5rem] lg:w-[180px]"
+                className="hero-wave-spot pointer-events-none select-none"
               />
             </div>
           </Reveal>

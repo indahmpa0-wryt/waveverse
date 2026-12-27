@@ -10,6 +10,7 @@ export function HeroWaveDolphin({
   const glowId = `${id}-glow`;
   const rippleId = `${id}-ripple`;
   const dropId = `${id}-drop`;
+  const bubbleId = `${id}-bubble`;
 
   return (
     <svg
@@ -73,6 +74,18 @@ export function HeroWaveDolphin({
           <stop offset="45%" stopColor="#67e8f9" />
           <stop offset="100%" stopColor="#c4b5fd" />
         </linearGradient>
+        <linearGradient
+          id={bubbleId}
+          gradientUnits="userSpaceOnUse"
+          x1="200"
+          y1="110"
+          x2="234"
+          y2="20"
+        >
+          <stop offset="0%" stopColor="#5eead4" />
+          <stop offset="50%" stopColor="#67e8f9" />
+          <stop offset="100%" stopColor="#c4b5fd" />
+        </linearGradient>
       </defs>
 
       <ellipse cx="120" cy="94" rx="104" ry="66" fill={`url(#${glowId})`} />
@@ -128,7 +141,51 @@ export function HeroWaveDolphin({
         />
       </g>
 
-      {/* Expanding ripples beneath the dolphin */}
+      {/* Rising bubbles in front of the snout */}
+      <g className="hero-dolphin-bubbles">
+        <circle
+          className="hero-dolphin-bubble"
+          cx="214"
+          cy="62"
+          r="3.2"
+          fill={`url(#${bubbleId})`}
+          fillOpacity="0.2"
+          stroke={`url(#${bubbleId})`}
+          strokeWidth="1.1"
+        />
+        <circle
+          className="hero-dolphin-bubble"
+          cx="223"
+          cy="44"
+          r="2.3"
+          fill={`url(#${bubbleId})`}
+          fillOpacity="0.18"
+          stroke={`url(#${bubbleId})`}
+          strokeWidth="1"
+        />
+        <circle
+          className="hero-dolphin-bubble"
+          cx="229"
+          cy="27"
+          r="1.6"
+          fill={`url(#${bubbleId})`}
+          fillOpacity="0.2"
+          stroke={`url(#${bubbleId})`}
+          strokeWidth="0.9"
+        />
+        <circle
+          className="hero-dolphin-bubble"
+          cx="207"
+          cy="39"
+          r="1.4"
+          fill={`url(#${bubbleId})`}
+          fillOpacity="0.18"
+          stroke={`url(#${bubbleId})`}
+          strokeWidth="0.9"
+        />
+      </g>
+
+      {/* Expanding ripples beneath the shark */}
       <g className="hero-dolphin-ripple">
         <ellipse
           cx="120"
