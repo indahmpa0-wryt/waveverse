@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "/", label: "Beranda", match: "home" },
   { href: "/materi", label: "Materi", match: "materi" },
+  { href: "/kuis", label: "Kuis Fisika", match: "kuis" },
   {
     href: "/materi/getaran-dan-gelombang#simulasi",
     label: "Simulasi",
@@ -41,23 +42,26 @@ export function Navbar() {
           : "border-b border-transparent py-4",
       )}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <BrandMark />
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-5 sm:px-8 lg:gap-4">
+        <BrandMark className="shrink-0" />
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1">
           {links.map((link) => {
             const active =
               link.match === "materi"
                 ? pathname.startsWith("/materi")
-                : link.match === "home"
-                  ? pathname === "/"
-                  : false;
+                : link.match === "kuis"
+                  ? pathname.startsWith("/kuis")
+                  : link.match === "home"
+                    ? pathname === "/"
+                    : false;
             return (
               <Link
                 key={link.label}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors",
+                  "relative whitespace-nowrap rounded-full px-2.5 py-2 text-[12.5px] font-medium transition-colors lg:px-4 lg:text-[13.5px]",
                   active
                     ? "text-foreground"
                     : "text-muted hover:bg-surface-2/70 hover:text-foreground",
@@ -75,11 +79,11 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
           <Link
             href="/login"
-            className="group hidden items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-all hover:gap-2.5 sm:inline-flex"
+            className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-foreground px-3 py-2 text-[12.5px] font-semibold text-background transition-all hover:gap-2.5 sm:inline-flex lg:px-4 lg:text-[13px]"
           >
             Masuk Admin
             <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

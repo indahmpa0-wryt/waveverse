@@ -59,6 +59,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/kuis" className="transition-colors hover:text-brand">
+                  Kuis fisika
+                </Link>
+              </li>
+              <li>
                 <Link
                   href="/materi/getaran-dan-gelombang#simulasi"
                   className="transition-colors hover:text-brand"
