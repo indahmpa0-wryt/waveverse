@@ -13,7 +13,7 @@ const socialIcons = {
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-line bg-surface/40">
+    <footer className="relative mt-24 overflow-hidden border-t border-line bg-surface/40 print:hidden">
       <div className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[46rem] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl" />
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-8 pt-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
@@ -61,6 +61,11 @@ export function Footer() {
               <li>
                 <Link href="/kuis" className="transition-colors hover:text-brand">
                   Kuis fisika
+                </Link>
+              </li>
+              <li>
+                <Link href="/eksperimen" className="transition-colors hover:text-brand">
+                  Eksperimen fisika
                 </Link>
               </li>
               <li>

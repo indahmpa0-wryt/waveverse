@@ -821,6 +821,193 @@ input[type="range"].sim-range::-moz-range-thumb {
   box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
 }
 
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  html,
+  html.dark {
+    color-scheme: light;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f6fa;
+    --foreground: #0a1024;
+    --muted: #3f4963;
+    --line: #d7dde9;
+    --brand: #0e7490;
+    --brand-strong: #155e75;
+    --brand-soft: #e6f5fa;
+    --accent: #6d28d9;
+    --accent-soft: #f0ebff;
+    --nav: #ffffff;
+    --mint: #0f8a63;
+    --mint-soft: #e2fbf0;
+    --panel: #071120;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html {
+    scroll-behavior: auto;
+    background: #ffffff !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0a1024 !important;
+    font-size: 11pt;
+  }
+
+  header,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Panduan eksperimen: jaga tiap kartu langkah tetap utuh dalam satu halaman. */
+  #langkah ol > li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #cfd6e4 !important;
+    background: #ffffff !important;
+  }
+
+  #langkah ol > li > div {
+    display: grid !important;
+    grid-template-columns: 150px minmax(0, 1fr) !important;
+  }
+
+  #langkah ol > li > div > div:first-child {
+    min-height: 112px;
+  }
+
+  #langkah .aspect-\[16\/9\] {
+    aspect-ratio: auto !important;
+    height: 100% !important;
+    min-height: 112px;
+  }
+
+  #langkah [aria-pressed="true"] {
+    background: #ecfdf5 !important;
+    border-color: #6ee7b7 !important;
+  }
+
+  /* Tabel pengamatan harus muat di lebar kertas A4. */
+  #hasil .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  #hasil table {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: fixed;
+  }
+
+  #hasil th,
+  #hasil td {
+    padding: 6px 8px !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere;
+  }
+
+  #hasil tr,
+  #evaluasi li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #tujuan,
+  #konsep,
+  #alat,
+  #langkah,
+  #hasil,
+  #analisis,
+  #kesimpulan,
+  #evaluasi {
+    break-inside: auto;
+  }
+
+  #konsep > div,
+  #analisis > div,
+  #kesimpulan > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Variasi warna mode gelap tetap terbaca saat dicetak tanpa beforeprint. */
+  html.dark .dark\:text-emerald-300 {
+    color: #047857 !important;
+  }
+
+  html.dark .dark\:text-amber-200,
+  html.dark .dark\:text-amber-300 {
+    color: #92400e !important;
+  }
+
+  html.dark .dark\:text-amber-100\/75 {
+    color: #78350f !important;
+  }
+
+  html.dark .dark\:text-rose-300 {
+    color: #be123c !important;
+  }
+
+  html.dark .dark\:text-cyan-300 {
+    color: #0e7490 !important;
+  }
+
+  html.dark .dark\:text-violet-300 {
+    color: #6d28d9 !important;
+  }
+
+  html.dark .dark\:text-blue-300 {
+    color: #1d4ed8 !important;
+  }
+
+  html.dark .dark\:bg-emerald-400 {
+    background-color: #10b981 !important;
+  }
+
+  html.dark .dark\:border-emerald-400,
+  html.dark .dark\:border-emerald-400\/30,
+  html.dark .dark\:border-emerald-400\/55 {
+    border-color: #6ee7b7 !important;
+  }
+
+  html.dark .dark\:border-rose-400\/55 {
+    border-color: #fda4af !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

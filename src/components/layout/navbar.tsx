@@ -13,6 +13,7 @@ const links = [
   { href: "/", label: "Beranda", match: "home" },
   { href: "/materi", label: "Materi", match: "materi" },
   { href: "/kuis", label: "Kuis Fisika", match: "kuis" },
+  { href: "/eksperimen", label: "Eksperimen Fisika", match: "eksperimen" },
   {
     href: "/materi/getaran-dan-gelombang#simulasi",
     label: "Simulasi",
@@ -20,6 +21,14 @@ const links = [
   },
   { href: "/#tentang", label: "Tentang", match: "tentang" },
 ];
+
+function isActiveLink(pathname: string, match: string) {
+  if (match === "home") return pathname === "/";
+  if (match === "materi") return pathname.startsWith("/materi");
+  if (match === "kuis") return pathname.startsWith("/kuis");
+  if (match === "eksperimen") return pathname.startsWith("/eksperimen");
+  return false;
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -36,32 +45,28 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300 print:hidden",
         scrolled || open
-          ? "nav-glass border-b border-line/80 py-2.5"
+          ? cn(
+              "border-b border-line/80 py-2.5",
+              open ? "bg-background" : "nav-glass",
+            )
           : "border-b border-transparent py-4",
       )}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-5 sm:px-8 lg:gap-4">
         <BrandMark className="shrink-0" />
 
-        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {links.map((link) => {
-            const active =
-              link.match === "materi"
-                ? pathname.startsWith("/materi")
-                : link.match === "kuis"
-                  ? pathname.startsWith("/kuis")
-                  : link.match === "home"
-                    ? pathname === "/"
-                    : false;
+            const active = isActiveLink(pathname, link.match);
             return (
               <Link
                 key={link.label}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative whitespace-nowrap rounded-full px-2.5 py-2 text-[12.5px] font-medium transition-colors lg:px-4 lg:text-[13.5px]",
+                  "relative whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-medium transition-colors xl:px-3.5 xl:text-[13.5px]",
                   active
                     ? "text-foreground"
                     : "text-muted hover:bg-surface-2/70 hover:text-foreground",
@@ -71,7 +76,7 @@ export function Navbar() {
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-x-3 -bottom-0.5 h-px bg-linear-to-r from-brand to-accent"
+                    className="absolute inset-x-2.5 -bottom-0.5 h-px bg-linear-to-r from-brand to-accent xl:inset-x-3.5"
                   />
                 )}
               </Link>
@@ -93,7 +98,7 @@ export function Navbar() {
             onClick={() => setOpen((value) => !value)}
             aria-label={open ? "Tutup menu" : "Buka menu"}
             aria-expanded={open}
-            className="grid size-9 place-items-center rounded-full border border-line bg-surface/60 text-foreground md:hidden"
+            className="grid size-9 place-items-center rounded-full border border-line bg-surface/60 text-foreground lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -107,19 +112,31 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden md:hidden"
+            className="overflow-hidden bg-background lg:hidden"
           >
             <nav className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-5 pb-5 pt-3 sm:px-8">
-              {links.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {links.map((link) => {
+                const active = isActiveLink(pathname, link.match);
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                      active
+                        ? "bg-brand-soft text-brand"
+                        : "text-muted hover:bg-surface-2 hover:text-foreground",
+                    )}
+                  >
+                    {link.label}
+                    {active && (
+                      <span className="size-1.5 rounded-full bg-brand" />
+                    )}
+                  </Link>
+                );
+              })}
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}
