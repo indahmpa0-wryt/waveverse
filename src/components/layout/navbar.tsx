@@ -14,6 +14,7 @@ const links = [
   { href: "/materi", label: "Materi", match: "materi" },
   { href: "/kuis", label: "Kuis Fisika", match: "kuis" },
   { href: "/eksperimen", label: "Eksperimen Fisika", match: "eksperimen" },
+  { href: "/kamus", label: "Kamus Fisika", match: "kamus" },
   {
     href: "/materi/getaran-dan-gelombang#simulasi",
     label: "Simulasi",
@@ -27,6 +28,7 @@ function isActiveLink(pathname: string, match: string) {
   if (match === "materi") return pathname.startsWith("/materi");
   if (match === "kuis") return pathname.startsWith("/kuis");
   if (match === "eksperimen") return pathname.startsWith("/eksperimen");
+  if (match === "kamus") return pathname.startsWith("/kamus");
   return false;
 }
 
